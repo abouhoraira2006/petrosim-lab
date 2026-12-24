@@ -506,10 +506,25 @@ a {
 
 .footer-links {
   display: flex;
+  align-items: center;
   gap: 18px;
 }
 
 .footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  opacity: 0.75;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.footer-icon-link:hover {
+  opacity: 1;
   color: var(--text-primary);
 }
 
