@@ -19,6 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/theme.css">
   <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/tour.css">
 </head>
 <body data-theme="light">
 
@@ -86,33 +87,62 @@
         <div class="hero-meta" data-i18n="hero.meta">Windows 10/11 (x64) · Linux · Works Offline (.wdr)</div>
       </div>
 
-      <div class="showcase-tabs" role="tablist" aria-label="Simulator Modules">
-        <button type="button" class="showcase-tab active" data-panel="drilling" data-i18n="tab.drilling">Drilling 3D</button>
-        <button type="button" class="showcase-tab" data-panel="iwcf" data-i18n="tab.iwcf">IWCF Well Control</button>
-        <button type="button" class="showcase-tab" data-panel="completion" data-i18n="tab.completion">Well Completion 2D/3D</button>
-        <button type="button" class="showcase-tab" data-panel="equipment" data-i18n="tab.equipment">3D Equipment Library</button>
-      </div>
+      <div id="showcase-shell" class="showcase-shell">
+        <svg id="tour-cursor" class="tour-cursor" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 3l7.2 17 2.6-6.2L20 11 4 3z" fill="#FFFFFF" stroke="#0A0E14" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div id="tour-ripple" class="tour-ripple" aria-hidden="true"></div>
 
-      <div class="app-window">
-        <div class="app-chrome">
-          <div class="chrome-dots"><span></span><span></span><span></span></div>
-          <span data-i18n="chrome.title">PetroSim Lab — Interactive Desktop Viewport</span>
-          <button type="button" id="showcase-zoom-btn" class="zoom-hint-btn" data-i18n="chrome.zoom">Zoom</button>
+        <div class="showcase-tabs" role="tablist" aria-label="Simulator Modules">
+          <button type="button" class="showcase-tab active" data-panel="drilling" data-i18n="tab.drilling">Drilling 3D</button>
+          <button type="button" class="showcase-tab" data-panel="iwcf" data-i18n="tab.iwcf">IWCF Well Control</button>
+          <button type="button" class="showcase-tab" data-panel="completion" data-i18n="tab.completion">Well Completion 2D/3D</button>
+          <button type="button" class="showcase-tab" data-panel="equipment" data-i18n="tab.equipment">3D Equipment Library</button>
         </div>
-        <div class="app-stage">
-          <div class="stage-panel active" data-panel="drilling">
-            <video autoplay loop muted playsinline poster="./assets/media/drilling-3d.webp" data-lb-src="./assets/media/drilling-3d.webp" data-lb-key="gal.1">
+
+        <div class="app-window">
+          <div class="app-chrome">
+            <div class="chrome-dots"><span></span><span></span><span></span></div>
+            <span data-i18n="chrome.title">PetroSim Lab — Interactive Desktop Viewport</span>
+            <button type="button" id="showcase-zoom-btn" class="zoom-hint-btn" data-i18n="chrome.zoom">Zoom</button>
+          </div>
+          <div class="app-stage">
+            <img id="stage-image" class="stage-media" src="./assets/media/drilling-bit.webp" alt="PetroSim Lab Viewport" data-lb-src="./assets/media/drilling-bit.webp" data-lb-key="gal.1" />
+            <video id="stage-video" class="stage-media" autoplay loop muted playsinline hidden poster="./assets/media/drilling-3d.webp" data-lb-src="./assets/media/drilling-3d.webp" data-lb-key="gal.1">
               <source src="./assets/media/drilling-3d-loop.webm" type="video/webm" />
             </video>
           </div>
-          <div class="stage-panel" data-panel="iwcf">
-            <img src="./assets/media/iwcf-control.webp" alt="IWCF Well Control" data-lb-src="./assets/media/iwcf-control.webp" data-lb-key="gal.2" />
+
+          <div class="tour-progress-track">
+            <div id="tour-progress-fill" class="tour-progress-fill"></div>
           </div>
-          <div class="stage-panel" data-panel="completion">
-            <img src="./assets/media/completion-2d-3d.webp" alt="Well Completion 2D/3D" data-lb-src="./assets/media/completion-2d-3d.webp" data-lb-key="gal.3" />
-          </div>
-          <div class="stage-panel" data-panel="equipment">
-            <img src="./assets/media/equipment-library.webp" alt="3D Equipment Library" data-lb-src="./assets/media/equipment-library.webp" data-lb-key="gal.5" />
+
+          <div class="tour-bar">
+            <button type="button" id="tour-toggle-btn" class="tour-auto-btn active" aria-pressed="true">
+              <span class="tour-auto-dot"></span>
+              <span id="tour-toggle-label" data-i18n="tour.autoOn">Auto Tour</span>
+            </button>
+
+            <div class="tour-step-pills" data-panel="drilling">
+              <button type="button" class="tour-pill active" data-panel="drilling" data-step="bit" data-i18n="step.drill.bit">Bit Cam</button>
+              <button type="button" class="tour-pill" data-panel="drilling" data-step="floor" data-i18n="step.drill.floor">Rig Floor</button>
+              <button type="button" class="tour-pill" data-panel="drilling" data-step="overview" data-i18n="step.drill.overview">Wellbore 3D</button>
+            </div>
+            <div class="tour-step-pills" data-panel="iwcf" hidden>
+              <button type="button" class="tour-pill" data-panel="iwcf" data-step="kick" data-i18n="step.iwcf.kick">Kick Scenario</button>
+              <button type="button" class="tour-pill" data-panel="iwcf" data-step="bop" data-i18n="step.iwcf.bop">BOP &amp; Choke</button>
+            </div>
+            <div class="tour-step-pills" data-panel="completion" hidden>
+              <button type="button" class="tour-pill" data-panel="completion" data-step="2d" data-i18n="step.comp.2d">2D Schematic</button>
+              <button type="button" class="tour-pill" data-panel="completion" data-step="3d" data-i18n="step.comp.3d">3D String</button>
+              <button type="button" class="tour-pill" data-panel="completion" data-step="packer" data-i18n="step.comp.packer">Packer &amp; Zone</button>
+            </div>
+            <div class="tour-step-pills" data-panel="equipment" hidden>
+              <button type="button" class="tour-pill" data-panel="equipment" data-step="tree" data-i18n="step.eq.tree">X-mas Tree</button>
+              <button type="button" class="tour-pill" data-panel="equipment" data-step="bop" data-i18n="step.eq.bop">BOP Stack</button>
+              <button type="button" class="tour-pill" data-panel="equipment" data-step="bit" data-i18n="step.eq.bit">PDC Bit</button>
+              <button type="button" class="tour-pill" data-panel="equipment" data-step="pump" data-i18n="step.eq.pump">Mud Pump</button>
+            </div>
           </div>
         </div>
       </div>
@@ -171,7 +201,7 @@
           </ul>
         </div>
         <div class="split-media">
-          <img src="./assets/media/iwcf-control.webp" alt="IWCF Well Control" loading="lazy" data-lb-src="./assets/media/iwcf-control.webp" data-lb-key="gal.2" />
+          <img src="./assets/media/iwcf-bop-choke.webp" alt="IWCF BOP and Remote Choke Panel" loading="lazy" data-lb-src="./assets/media/iwcf-bop-choke.webp" data-lb-key="gal.2" />
         </div>
       </div>
     </section>
@@ -207,7 +237,7 @@
           </ul>
         </div>
         <div class="split-media">
-          <img src="./assets/media/equipment-library.webp" alt="3D Equipment Library" loading="lazy" data-lb-src="./assets/media/equipment-library.webp" data-lb-key="gal.5" />
+          <img src="./assets/media/equip-bop-stack.webp" alt="3D BOP Stack Cutaway" loading="lazy" data-lb-src="./assets/media/equip-bop-stack.webp" data-lb-key="gal.5" />
         </div>
       </div>
     </section>
@@ -250,12 +280,12 @@
           <img src="./assets/media/completion-2d-3d.webp" alt="2D Completion String Schematic" loading="lazy" />
           <div class="gallery-caption" data-i18n="gal.3">2D Completion String Schematic</div>
         </button>
-        <button type="button" class="gallery-card" data-lb-src="./assets/media/completion-3d.webp" data-lb-key="gal.4">
-          <img src="./assets/media/completion-3d.webp" alt="3D Completion Cutaway Assembly" loading="lazy" />
+        <button type="button" class="gallery-card" data-lb-src="./assets/media/completion-packer-3d.webp" data-lb-key="gal.4">
+          <img src="./assets/media/completion-packer-3d.webp" alt="3D Completion Packer and Zone" loading="lazy" />
           <div class="gallery-caption" data-i18n="gal.4">3D Completion Cutaway Assembly</div>
         </button>
-        <button type="button" class="gallery-card" data-lb-src="./assets/media/equipment-library.webp" data-lb-key="gal.5">
-          <img src="./assets/media/equipment-library.webp" alt="3D Equipment Showroom" loading="lazy" />
+        <button type="button" class="gallery-card" data-lb-src="./assets/media/equip-pdc-bit.webp" data-lb-key="gal.5">
+          <img src="./assets/media/equip-pdc-bit.webp" alt="PDC Fixed-Cutter Bit 3D" loading="lazy" />
           <div class="gallery-caption" data-i18n="gal.5">3D Equipment Showroom</div>
         </button>
         <button type="button" class="gallery-card" data-lb-src="./assets/media/homehub.webp" data-lb-key="gal.6">
@@ -332,5 +362,6 @@
 
   <script src="./scripts/i18n.js"></script>
   <script src="./scripts/showcase.js"></script>
+  <script src="./scripts/showcase-tour.js"></script>
 </body>
 </html>
