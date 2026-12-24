@@ -1,7 +1,7 @@
 (function () {
   const REPO = "abouhoraira2006/petrosim-lab";
   const LIST_API_URL = `https://api.github.com/repos/${REPO}/releases`;
-  const FALLBACK_URL = `./download.html#releases`;
+  const ARCHIVE_URL = `https://github.com/${REPO}/releases`;
 
   const labels = {
     en: {
@@ -14,9 +14,10 @@
       unavailable: "Release details temporarily unavailable",
       released: "Released",
       emptyReleases: "No published releases found yet.",
+      archiveLink: "View Release Archive",
       fallbackNotes: [
         "Desktop 3D petroleum engineering suite for drilling, IWCF well control, and well completion.",
-        "Portable .wdr project persistence with offline Rust physics execution."
+        "Portable .wdr project persistence with offline execution."
       ]
     },
     ar: {
@@ -29,9 +30,10 @@
       unavailable: "تفاصيل الإصدار غير متوفرة مؤقتاً",
       released: "تاريخ الإصدار",
       emptyReleases: "لا توجد إصدارات منشورة حالياً.",
+      archiveLink: "عرض أرشيف الإصدارات",
       fallbackNotes: [
         "منصة مكتبية ثلاثية الأبعاد لمحاكاة الحفر والسيطرة على الآبار (IWCF) وإتمام الآبار.",
-        "حفظ محلي متكامل عبر ملفات .wdr مع محرك فيزيائي مكتوب بلغة Rust."
+        "حفظ محلي متكامل عبر ملفات .wdr مع تشغيل كامل دون إنترنت."
       ]
     },
     fr: {
@@ -44,9 +46,10 @@
       unavailable: "Détails de version temporairement indisponibles",
       released: "Publié le",
       emptyReleases: "Aucune version publiée pour le moment.",
+      archiveLink: "Voir l'archive des versions",
       fallbackNotes: [
         "Suite desktop 3D pour le forage, le contrôle de puits IWCF et la complétion.",
-        "Persistance portable .wdr avec moteur physique Rust hors-ligne."
+        "Persistance portable .wdr avec exécution hors-ligne."
       ]
     }
   };
@@ -85,11 +88,11 @@
           .replace(/^[-*]\s+/, "")
           .replace(/\*\*([^*]+)\*\*/g, "$1")
           .replace(/`[^`]+`/g, "")
-          .replace(/\([^)]*\.(?:ts|tsx|vue|rs|json|yml|css)[^)]*\)/gi, "")
+          .replace(/\([^)]*\.[a-z0-9]{1,5}[^)]*\)/gi, "")
           .replace(/\s{2,}/g, " ")
           .trim()
       )
-      .filter((line) => line.length > 12 && !/sha256|checksum|ipc|cargo|tauri-action/i.test(line));
+      .filter((line) => line.length > 12 && !/sha256|checksum|build-action/i.test(line));
     return cleaned.slice(0, 4);
   }
 
@@ -105,41 +108,13 @@
     return labels[lang].fallbackNotes;
   }
 
-  function renderHome(lang) {
-    const primaryBtn = document.getElementById("download-primary");
-    if (!primaryBtn) return;
-
-    const latest = cachedReleases[0] || null;
-    const baseLabel = labels[lang].download;
-    if (!latest) {
-      primaryBtn.textContent = baseLabel;
-      primaryBtn.setAttribute("href", FALLBACK_URL);
-      primaryBtn.removeAttribute("download");
-      return;
-    }
-
-    const { smartExe, nsisExe } = pickAssets(latest);
-    const mainAsset = smartExe || nsisExe;
-    const tag = latest.tag_name || "";
-    const size = mainAsset ? formatMb(mainAsset.size) : "";
-    const suffix = [tag, size].filter(Boolean).join(" · ");
-    primaryBtn.textContent = suffix ? `${baseLabel} (${suffix})` : baseLabel;
-    if (mainAsset) {
-      primaryBtn.setAttribute("href", mainAsset.browser_download_url);
-      primaryBtn.setAttribute("download", "");
-    } else {
-      primaryBtn.setAttribute("href", FALLBACK_URL);
-      primaryBtn.removeAttribute("download");
-    }
-  }
-
   function renderReleasesList(lang) {
     const listEl = document.getElementById("dl-releases-list");
     if (!listEl) return;
 
     const l = labels[lang];
     if (!cachedReleases.length) {
-      listEl.innerHTML = `<p class="dl-meta">${l.emptyReleases}</p>`;
+      listEl.innerHTML = `<p class="dl-meta">${l.emptyReleases} <a href="${ARCHIVE_URL}" target="_blank" rel="noopener noreferrer">${l.archiveLink}</a></p>`;
       return;
     }
 
@@ -187,6 +162,7 @@
     const badgeEl = document.getElementById("dl-version-badge");
     const metaEl = document.getElementById("dl-release-meta");
     const notesList = document.getElementById("dl-notes-list");
+    const fallbackWrap = document.getElementById("dl-fallback-wrap");
 
     if (!winBtn || !winLabel || !winSize || !secRow || !badgeEl || !metaEl || !notesList) return;
 
@@ -201,13 +177,15 @@
       metaEl.textContent = l.unavailable;
       winLabel.textContent = l.download;
       winSize.textContent = "";
-      winBtn.setAttribute("href", "#releases");
+      winBtn.setAttribute("href", ARCHIVE_URL);
       winBtn.removeAttribute("download");
       secRow.innerHTML = "";
+      if (fallbackWrap) fallbackWrap.hidden = false;
       renderReleasesList(lang);
       return;
     }
 
+    if (fallbackWrap) fallbackWrap.hidden = true;
     badgeEl.textContent = tag || "Latest";
     if (latest.published_at) {
       const dateStr = new Date(latest.published_at).toLocaleDateString(lang, {
@@ -228,7 +206,7 @@
       winBtn.setAttribute("href", mainAsset.browser_download_url);
       winBtn.setAttribute("download", "");
     } else {
-      winBtn.setAttribute("href", "#releases");
+      winBtn.setAttribute("href", ARCHIVE_URL);
       winBtn.removeAttribute("download");
     }
 
@@ -249,7 +227,6 @@
 
   function render() {
     const lang = currentLang();
-    renderHome(lang);
     renderDownloadPage(lang);
   }
 
