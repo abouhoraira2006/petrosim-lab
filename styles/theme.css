@@ -1,7 +1,22 @@
 /* ═══════════════════════════════════════════
  * PetroSim Lab — Theme Variables (BMW Clean Showroom)
- * Light-first, dark-mode ready
+ * Light-first, dark-mode ready, unified sans-serif
  * ═══════════════════════════════════════════ */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
 
 /* ── Light Theme (default) ── */
 [data-theme="light"] {
@@ -31,21 +46,9 @@
   --shadow-md: 0 4px 12px rgba(14, 17, 22, 0.06);
   --shadow-lg: 0 8px 30px rgba(14, 17, 22, 0.08);
   --shadow-xl: 0 16px 50px rgba(14, 17, 22, 0.10);
-
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
 }
 
-/* ── Dark Theme (prepared) ── */
+/* ── Dark Theme ── */
 [data-theme="dark"] {
   --bg-primary: #0A0C0F;
   --bg-secondary: #0E1116;
@@ -57,22 +60,22 @@
   --text-secondary: #A0AEC0;
   --text-tertiary: #718096;
   --text-on-dark: #F7F8FA;
-  --text-on-dark-muted: #4A5568;
+  --text-on-dark-muted: #718096;
 
   --accent-blue: #4299E1;
   --accent-blue-hover: #63B3ED;
   --accent-blue-light: rgba(66, 153, 225, 0.12);
-  --accent-amber: #F6E05E;
-  --accent-amber-light: rgba(246, 224, 94, 0.10);
+  --accent-amber: #D69E2E;
+  --accent-amber-light: rgba(214, 158, 46, 0.12);
 
   --border-subtle: #1A1D23;
   --border-medium: #2D3748;
   --border-strong: #4A5568;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --shadow-xl: 0 16px 50px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 16px 50px rgba(0, 0, 0, 0.55);
 }
 
 /* ── Theme Toggle ── */
@@ -81,11 +84,24 @@
   display: none;
 }
 
-/* ── Direction ── */
-[dir="rtl"] {
+/* ── Direction & Enforced Sans Typography (Light & Dark) ── */
+html[dir="rtl"],
+[dir="rtl"] body {
   font-family: var(--font-arabic);
 }
 
-[dir="ltr"] {
+html[dir="ltr"],
+[dir="ltr"] body {
   font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
 }
