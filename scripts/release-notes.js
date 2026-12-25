@@ -1,5 +1,25 @@
 /* Curated, user-facing release highlights (no developer jargon) */
 window.PETROSIM_RELEASE_NOTES = {
+  "v0.5.0": {
+    en: [
+      "Upgraded realistic 3D equipment library covering all 20 oilfield tool families and variants.",
+      "New interactive cutaway and reference casing toggles for clearer internal inspection.",
+      "Unified high-detail 3D visuals across Drilling, Bit Cam, Well Control, and Well Completion.",
+      "Improved lighting, softer hydraulic jet plumes, and accurate perforation placement below packers."
+    ],
+    ar: [
+      "ترقية شاملة لمكتبة المعدات ثلاثية الأبعاد الواقعية لتغطية جميع عائلات المعدات الـ 20 وأنواعها الفرعية.",
+      "أدوات تفاعلية جديدة للمقطع الداخلي والغلاف المرجعي لفحص أوضح لتفاصيل المعدات.",
+      "تجربة عرض ثلاثية الأبعاد موحدة عبر محاكيات الحفر وكاميرا اللقمة والتحكم بالبئر وإتمام الآبار.",
+      "تحسين الإضاءة ونفثات الطين الهيدروليكية وضبط موضع التثقيب بدقة أسفل الباكر."
+    ],
+    fr: [
+      "Bibliothèque d'équipements 3D réalistes enrichie couvrant les 20 familles d'outils et variantes.",
+      "Nouveaux modes coupe interne et cuvelage de référence pour une inspection détaillée.",
+      "Rendu 3D unifié sur les simulateurs de forage, caméra trépan, contrôle de puits et complétion.",
+      "Éclairage amélioré, jets hydrauliques adoucis et positionnement précis des perforations sous le packer."
+    ]
+  },
   "v0.4.5": {
     en: [
       "New PetroSim Lab identity across the desktop simulator and installer.",
